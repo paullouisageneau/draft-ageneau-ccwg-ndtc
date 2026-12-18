@@ -76,6 +76,14 @@ normative:
   CAKE:
     target: https://www.bufferbloat.net/projects/codel/wiki/Cake
     title: Cake - Common Applications Kept Enhanced
+  draft-ietf-moq-transport:
+    target: https://datatracker.ietf.org/doc/draft-ietf-moq-transport
+    title: Media over QUIC Transport
+    author:
+    - name: Suhas Nandakumar
+    - name: Victor Vasiliev
+    - name: Ian Swett
+    - name: Alan Frindell
 
 
 informative:
@@ -204,7 +212,7 @@ using variable and parameter names summarized
 in section {{variables-and-parameters}} (rather than the more
 mathematically-oriented names used in NDTC's conference paper [NDTC-LCN]).
 
-## Illustrating using RTP/RTCP
+## Illustrating using RTP/RTCP {#illustrate-with-RTP}
 
 Although NDTC can be implemented for various real-time video transport
 protocols, this document illustrates the use of NDTC to support
@@ -237,7 +245,7 @@ If the agent is the sender, the algorithm runs on every frame feedback. If the
 agent is the receiver, the algorithm runs as soon as a frame is received and
 sends the updated target frame size (`TARGET`) to the server.
 
-### Sender-side Agent
+### Sender-side Agent {#tx-agent}
 
 Sender-side NDTC can be instantiated by having receivers
 pass `RECV` back to the sender inside existing
@@ -253,7 +261,7 @@ markings of received packets (if support for L4S is desired).
 In this scenario, the agent has local control of the underlying
 packet pacer and video encoder.
 
-### Receiver-side Agent
+### Receiver-side Agent {#rx-agent}
 
 Receiver-side NDTC requires the receiver to regularly pass back updates
 to `TARGET` (to properly control the video encoder) and `SLOPE`
@@ -264,7 +272,7 @@ be achieved with e.g. RTCP messages like Receiver Estimated Maximum Bitrate (REM
 Note: if the receiver agent cannot pass back `SLOPE` information, the sender's
 pacing heuristic SHOULD assume `SLOPE = 1`.
 
-### Timing and Timestamping
+### Timing and Timestamping {#timestamping}
 
 The precision with which `SEND` and `RECV` are measured and reported
 MUST be 1ms or better, because the durations are typically around a few
@@ -776,6 +784,67 @@ behaves as a Prague congestion controller like suggested in {{aimd-implementatio
 providing fairness with TCP Prague and traditional TCP flows.
 An essential aspect is that NDTC can seamlessly transition between L4S and
 standard bottlenecks as the network path evolves.
+
+# Applications beyond cloud gaming
+
+NDTC is not intrinsically bound to RTP-oriented cloud-gaming.
+
+## Smaller NDTC Frames
+
+NDTC frames need not be strictly delineated by RTP packets having the marker bit
+being set ({{illustrate-with-RTP}}). Recall that an NDTC frame is simply a sequence of packets sent
+in a paced burst, where the first and last packets making up the NDTC frame are
+known at the sender and reliably inferred by the receiver. To run FDACE ({{fdace}})
+it is sufficient that SEND and RECV times ({{timestamping}}) for each NDTC frame can be
+calculated and paired at sender ({{tx-agent}}) or receiver ({{rx-agent}}) as needed.
+
+With suitable in-band markers, larger video frames or chunks may be sliced into
+multiple NDTC frames. This can be useful for increasing the rate at which FDACE
+samples path capacity and/or reducing the number of packets in each paced packet
+burst.
+
+The definition of "suitable in-band markers" is currently outside the scope of
+this document.
+
+## Not limited to RTP packet transport
+
+Text referring to NDTC pacing out and receiving 'RTP packets' should be
+considered illustrative rather than prescriptive. NDTC assumes each paced send
+is an atomic operation resulting in a single IP packet on the path from sender
+to receiver.
+
+For example, consider a packetised video application running over QUIC
+{{!RFC9000}}. We might define an NDTC Frame as two or more successive QUIC
+DATAGRAMS {{!RFC9221}}, with SEND and RECV calculated and inferred from DATAGRAM
+emission and reception times. (Conversely, QUIC streams would not be an
+appropriate NDTC transport as there is no 1:1 relationship between sending a
+'packet' of video over a QUIC stream and the resulting IP packets on the wire.)
+
+The application of NDTC to emerging datagram-oriented transports is currently
+outside the scope of this document.
+
+## Bitrate ladder rung selection
+
+Deriving TARGET from Available Capacity ({{target}}) is not the only potential
+application of NDTC. Consider a video service encoding the same content at
+multiple ascending bitrates (e.g. rungs of a bitrate ladder), and mapping each
+rung's content to a different network layer connection or channel (e.g. using
+Media Over QUIC Transport {{draft-ietf-moq-transport}} in datagram delivery mode).
+The client joins whatever channel corresponds to the rung that maximises use of
+that client's available path capacity.
+
+By judicious application of NDTC's pacing rules to each rung at the sender, a
+client-side NDTC agent ({{rx-agent}}) could use the currently selected rung's inbound
+traffic to estimate whether the path's capacity warrants stepping up a rung,
+stepping down a rung, or staying put at any given point in time. Switching up
+when possible maximises quality, switching down when required right-sizes the
+load on the client's network path to minimize packet losses.
+
+Details around the NDTC pacing of content on each rung, the specific use of
+FDACE samples and loss signals for rung selection, techniques for aligning rung
+switches with content-specific boundaries (e.g. keyframes), and the potential to
+deliver rung-adaptive one-to-many video over IP multicast or multipoint
+services, are currently outside the scope of this document.
 
 # Security Considerations {#security}
 
