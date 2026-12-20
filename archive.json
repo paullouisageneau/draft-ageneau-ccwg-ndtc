@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-17T04:22:09.797317+00:00",
+  "timestamp": "2026-12-20T03:20:32.778231+00:00",
   "repo": "paullouisageneau/draft-ageneau-ccwg-ndtc",
   "labels": [
     {
@@ -132,6 +132,32 @@
       "mergeCommit": {
         "oid": "19965b55cccd9f9bafb6fd2fdba66be226777dc5"
       },
+      "comments": [],
+      "reviews": []
+    },
+    {
+      "number": 4,
+      "id": "PR_kwDOO-Ayy88AAAABYIOyog",
+      "title": "Outlining applications beyond RTP-based cloud gaming",
+      "url": "https://github.com/paullouisageneau/draft-ageneau-ccwg-ndtc/pull/4",
+      "state": "OPEN",
+      "author": "gjarmitage",
+      "authorAssociation": "NONE",
+      "assignees": [],
+      "labels": [],
+      "body": "A new section 8 with text outlining (but not yet elaborating on) potential applications of NDTC outside of the I-D's current example of RTP-based cloud gaming.",
+      "createdAt": "2026-12-18T20:10:05Z",
+      "updatedAt": "2026-12-18T20:10:06Z",
+      "baseRepository": "paullouisageneau/draft-ageneau-ccwg-ndtc",
+      "baseRefName": "main",
+      "baseRefOid": "19965b55cccd9f9bafb6fd2fdba66be226777dc5",
+      "headRepository": "gjarmitage/draft-ageneau-ccwg-ndtcFORK",
+      "headRefName": "newSection8",
+      "headRefOid": "f0011205cfe763c18e96b2ff1ccf62526ac8ae5f",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
       "comments": [],
       "reviews": []
     }
