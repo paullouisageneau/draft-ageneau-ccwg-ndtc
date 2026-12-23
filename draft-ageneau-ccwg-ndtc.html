@@ -18,25 +18,25 @@ The algorithm dynamically adjusts frame sizes and transmission
 times to ensure timely delivery, while also responding to
 conventional congestion signals. 
     " name="description">
-<meta content="xml2rfc 3.34.1" name="generator">
+<meta content="xml2rfc 3.35.0" name="generator">
 <meta content="rate adaptation" name="keyword">
 <meta content="real-time" name="keyword">
 <meta content="low-latency video" name="keyword">
 <meta content="draft-ageneau-ccwg-ndtc-latest" name="ietf.draft">
 <!-- Generator version information:
-  xml2rfc 3.34.1
-    Python 3.14.8
-    ConfigArgParse 1.8.0
+  xml2rfc 3.35.0
+    Python 3.14.10
+    ConfigArgParse 1.10.2
     google-i18n-address 3.1.1
     intervaltree 3.2.1
     Jinja2 3.1.6
-    lxml 6.1.1
+    lxml 6.2.1
     natsort 8.4.0
-    platformdirs 4.13.4
+    platformdirs 4.14.9
     pycountry 24.6.1
-    PyYAML 6.0.3
-    requests 2.33.1
-    wcwidth 0.9.2
+    PyYAML 6.0.4
+    requests 2.34.2
+    wcwidth 0.9.6
 -->
 <link href="draft-ageneau-ccwg-ndtc.xml" rel="alternate" type="application/rfc+xml">
 <link href="#copyright" rel="license">
@@ -1037,7 +1037,7 @@ svg {
   & :is([stroke="white"], [stroke^="#fff"]) {
     stroke: var(--background-color);
   }
-  & :is([fill="black"], [fill^="#000"], :not([fill])) {
+  & :is([fill="black"], [fill^="#000"], :not([fill], [fill] *)) {
     fill: var(--text-color);
   }
   & :is([fill="white"], [fill^="#fff"]) {
@@ -1052,11 +1052,11 @@ svg {
 <thead><tr>
 <td class="left">Internet-Draft</td>
 <td class="center">NDTC</td>
-<td class="right">October 2026</td>
+<td class="right">December 2026</td>
 </tr></thead>
 <tfoot><tr>
 <td class="left">Ageneau, et al.</td>
-<td class="center">Expires 1 May 2027</td>
+<td class="center">Expires 26 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1069,12 +1069,12 @@ svg {
 <dd class="internet-draft">draft-ageneau-ccwg-ndtc-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-10-28" class="published">28 October 2026</time>
+<time datetime="2026-12-23" class="published">23 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Informational</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-05-01">1 May 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-26">26 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1139,7 +1139,7 @@ conventional congestion signals.<a href="#section-abstract-1" class="pilcrow">¶
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 1 May 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 26 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1235,25 +1235,39 @@ conventional congestion signals.<a href="#section-abstract-1" class="pilcrow">¶
             <p id="section-toc.1-1.7.1"><a href="#section-7" class="auto internal xref">7</a>.  <a href="#name-active-queue-management-con" class="internal xref">Active Queue Management Considerations</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8">
-            <p id="section-toc.1-1.8.1"><a href="#section-8" class="auto internal xref">8</a>.  <a href="#name-security-considerations" class="internal xref">Security Considerations</a></p>
+            <p id="section-toc.1-1.8.1"><a href="#section-8" class="auto internal xref">8</a>.  <a href="#name-applications-beyond-cloud-g" class="internal xref">Applications beyond cloud gaming</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.1">
+                <p id="section-toc.1-1.8.2.1.1"><a href="#section-8.1" class="auto internal xref">8.1</a>.  <a href="#name-smaller-ndtc-frames" class="internal xref">Smaller NDTC Frames</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.2">
+                <p id="section-toc.1-1.8.2.2.1"><a href="#section-8.2" class="auto internal xref">8.2</a>.  <a href="#name-not-limited-to-rtp-packet-t" class="internal xref">Not limited to RTP packet transport</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.3">
+                <p id="section-toc.1-1.8.2.3.1"><a href="#section-8.3" class="auto internal xref">8.3</a>.  <a href="#name-bitrate-ladder-rung-selecti" class="internal xref">Bitrate ladder rung selection</a></p>
+</li>
+            </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9">
-            <p id="section-toc.1-1.9.1"><a href="#section-9" class="auto internal xref">9</a>.  <a href="#name-iana-considerations" class="internal xref">IANA Considerations</a></p>
+            <p id="section-toc.1-1.9.1"><a href="#section-9" class="auto internal xref">9</a>.  <a href="#name-security-considerations" class="internal xref">Security Considerations</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10">
-            <p id="section-toc.1-1.10.1"><a href="#section-10" class="auto internal xref">10</a>. <a href="#name-normative-references" class="internal xref">Normative References</a></p>
+            <p id="section-toc.1-1.10.1"><a href="#section-10" class="auto internal xref">10</a>. <a href="#name-iana-considerations" class="internal xref">IANA Considerations</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11">
-            <p id="section-toc.1-1.11.1"><a href="#appendix-A" class="auto internal xref">Appendix A</a>.  <a href="#name-dual-variable-ewma-process-" class="internal xref">Dual-variable EWMA Process Implementation</a></p>
+            <p id="section-toc.1-1.11.1"><a href="#section-11" class="auto internal xref">11</a>. <a href="#name-normative-references" class="internal xref">Normative References</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12">
-            <p id="section-toc.1-1.12.1"><a href="#appendix-B" class="auto internal xref">Appendix B</a>.  <a href="#name-estimate-implementation" class="internal xref">Estimate Implementation</a></p>
+            <p id="section-toc.1-1.12.1"><a href="#appendix-A" class="auto internal xref">Appendix A</a>.  <a href="#name-dual-variable-ewma-process-" class="internal xref">Dual-variable EWMA Process Implementation</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13">
-            <p id="section-toc.1-1.13.1"><a href="#appendix-C" class="auto internal xref">Appendix C</a>.  <a href="#name-aimd-logic-implementation" class="internal xref">AIMD Logic Implementation</a></p>
+            <p id="section-toc.1-1.13.1"><a href="#appendix-B" class="auto internal xref">Appendix B</a>.  <a href="#name-estimate-implementation" class="internal xref">Estimate Implementation</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.14">
-            <p id="section-toc.1-1.14.1"><a href="#appendix-D" class="auto internal xref"></a><a href="#name-authors-addresses" class="internal xref">Authors' Addresses</a></p>
+            <p id="section-toc.1-1.14.1"><a href="#appendix-C" class="auto internal xref">Appendix C</a>.  <a href="#name-aimd-logic-implementation" class="internal xref">AIMD Logic Implementation</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.15">
+            <p id="section-toc.1-1.15.1"><a href="#appendix-D" class="auto internal xref"></a><a href="#name-authors-addresses" class="internal xref">Authors' Addresses</a></p>
 </li>
         </ul>
 </nav>
@@ -1391,7 +1405,7 @@ for the <code>INIT_TARGET</code>, <code>MIN_TARGET</code> and <code>MAX_TARGET</
 using variable and parameter names summarized
 in section <a href="#variables-and-parameters" class="auto internal xref">Section 5.1</a> (rather than the more
 mathematically-oriented names used in NDTC's conference paper <span>[<a href="#NDTC-LCN" class="cite xref">NDTC-LCN</a>]</span>).<a href="#section-4-1" class="pilcrow">¶</a></p>
-<div id="illustrating-using-rtprtcp">
+<div id="illustrate-with-RTP">
 <section id="section-4.1">
         <h3 id="name-illustrating-using-rtp-rtcp">
 <a href="#section-4.1" class="section-number selfRef">4.1. </a><a href="#name-illustrating-using-rtp-rtcp" class="section-name selfRef">Illustrating using RTP/RTCP</a>
@@ -1425,7 +1439,7 @@ senders and receivers are discussed in subsequent sections.<a href="#section-4.2
 <p id="section-4.2-3">If the agent is the sender, the algorithm runs on every frame feedback. If the
 agent is the receiver, the algorithm runs as soon as a frame is received and
 sends the updated target frame size (<code>TARGET</code>) to the server.<a href="#section-4.2-3" class="pilcrow">¶</a></p>
-<div id="sender-side-agent">
+<div id="tx-agent">
 <section id="section-4.2.1">
           <h4 id="name-sender-side-agent">
 <a href="#section-4.2.1" class="section-number selfRef">4.2.1. </a><a href="#name-sender-side-agent" class="section-name selfRef">Sender-side Agent</a>
@@ -1443,7 +1457,7 @@ markings of received packets (if support for L4S is desired).<a href="#section-4
 packet pacer and video encoder.<a href="#section-4.2.1-3" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="receiver-side-agent">
+<div id="rx-agent">
 <section id="section-4.2.2">
           <h4 id="name-receiver-side-agent">
 <a href="#section-4.2.2" class="section-number selfRef">4.2.2. </a><a href="#name-receiver-side-agent" class="section-name selfRef">Receiver-side Agent</a>
@@ -1457,7 +1471,7 @@ be achieved with e.g. RTCP messages like Receiver Estimated Maximum Bitrate (REM
 pacing heuristic <span class="bcp14">SHOULD</span> assume <code>SLOPE = 1</code>.<a href="#section-4.2.2-2" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="timing-and-timestamping">
+<div id="timestamping">
 <section id="section-4.2.3">
           <h4 id="name-timing-and-timestamping">
 <a href="#section-4.2.3" class="section-number selfRef">4.2.3. </a><a href="#name-timing-and-timestamping" class="section-name selfRef">Timing and Timestamping</a>
@@ -2247,37 +2261,108 @@ An essential aspect is that NDTC can seamlessly transition between L4S and
 standard bottlenecks as the network path evolves.<a href="#section-7-3" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="security">
+<div id="applications-beyond-cloud-gaming">
 <section id="section-8">
-      <h2 id="name-security-considerations">
-<a href="#section-8" class="section-number selfRef">8. </a><a href="#name-security-considerations" class="section-name selfRef">Security Considerations</a>
+      <h2 id="name-applications-beyond-cloud-g">
+<a href="#section-8" class="section-number selfRef">8. </a><a href="#name-applications-beyond-cloud-g" class="section-name selfRef">Applications beyond cloud gaming</a>
       </h2>
-<p id="section-8-1">An attacker who could insert, edit, or drop messages from the connection could
+<p id="section-8-1">NDTC is not intrinsically bound to RTP-oriented cloud-gaming.<a href="#section-8-1" class="pilcrow">¶</a></p>
+<div id="smaller-ndtc-frames">
+<section id="section-8.1">
+        <h3 id="name-smaller-ndtc-frames">
+<a href="#section-8.1" class="section-number selfRef">8.1. </a><a href="#name-smaller-ndtc-frames" class="section-name selfRef">Smaller NDTC Frames</a>
+        </h3>
+<p id="section-8.1-1">NDTC frames need not be strictly delineated by RTP packets having the marker bit
+being set (<a href="#illustrate-with-RTP" class="auto internal xref">Section 4.1</a>). Recall that an NDTC frame is simply a sequence of packets sent
+in a paced burst, where the first and last packets making up the NDTC frame are
+known at the sender and reliably inferred by the receiver. To run FDACE (<a href="#fdace" class="auto internal xref">Section 4.3</a>)
+it is sufficient that SEND and RECV times (<a href="#timestamping" class="auto internal xref">Section 4.2.3</a>) for each NDTC frame can be
+calculated and paired at sender (<a href="#tx-agent" class="auto internal xref">Section 4.2.1</a>) or receiver (<a href="#rx-agent" class="auto internal xref">Section 4.2.2</a>) as needed.<a href="#section-8.1-1" class="pilcrow">¶</a></p>
+<p id="section-8.1-2">With suitable in-band markers, larger video frames or chunks may be sliced into
+multiple NDTC frames. This can be useful for increasing the rate at which FDACE
+samples path capacity and/or reducing the number of packets in each paced packet
+burst.<a href="#section-8.1-2" class="pilcrow">¶</a></p>
+<p id="section-8.1-3">The definition of "suitable in-band markers" is currently outside the scope of
+this document.<a href="#section-8.1-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="not-limited-to-rtp-packet-transport">
+<section id="section-8.2">
+        <h3 id="name-not-limited-to-rtp-packet-t">
+<a href="#section-8.2" class="section-number selfRef">8.2. </a><a href="#name-not-limited-to-rtp-packet-t" class="section-name selfRef">Not limited to RTP packet transport</a>
+        </h3>
+<p id="section-8.2-1">Text referring to NDTC pacing out and receiving 'RTP packets' should be
+considered illustrative rather than prescriptive. NDTC assumes each paced send
+is an atomic operation resulting in a single IP packet on the path from sender
+to receiver.<a href="#section-8.2-1" class="pilcrow">¶</a></p>
+<p id="section-8.2-2">For example, consider a packetised video application running over QUIC
+<span>[<a href="#RFC9000" class="cite xref">RFC9000</a>]</span>. We might define an NDTC Frame as two or more successive QUIC
+DATAGRAMS <span>[<a href="#RFC9221" class="cite xref">RFC9221</a>]</span>, with SEND and RECV calculated and inferred from DATAGRAM
+emission and reception times. (Conversely, QUIC streams would not be an
+appropriate NDTC transport as there is no 1:1 relationship between sending a
+'packet' of video over a QUIC stream and the resulting IP packets on the wire.)<a href="#section-8.2-2" class="pilcrow">¶</a></p>
+<p id="section-8.2-3">The application of NDTC to emerging datagram-oriented transports is currently
+outside the scope of this document.<a href="#section-8.2-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="bitrate-ladder-rung-selection">
+<section id="section-8.3">
+        <h3 id="name-bitrate-ladder-rung-selecti">
+<a href="#section-8.3" class="section-number selfRef">8.3. </a><a href="#name-bitrate-ladder-rung-selecti" class="section-name selfRef">Bitrate ladder rung selection</a>
+        </h3>
+<p id="section-8.3-1">Deriving TARGET from Available Capacity (<a href="#target" class="auto internal xref">Section 4.4</a>) is not the only potential
+application of NDTC. Consider a video service encoding the same content at
+multiple ascending bitrates (e.g. rungs of a bitrate ladder), and mapping each
+rung's content to a different network layer connection or channel (e.g. using
+Media Over QUIC Transport <span>[<a href="#draft-ietf-moq-transport" class="cite xref">draft-ietf-moq-transport</a>]</span> in datagram delivery mode).
+The client joins whatever channel corresponds to the rung that maximises use of
+that client's available path capacity.<a href="#section-8.3-1" class="pilcrow">¶</a></p>
+<p id="section-8.3-2">By judicious application of NDTC's pacing rules to each rung at the sender, a
+client-side NDTC agent (<a href="#rx-agent" class="auto internal xref">Section 4.2.2</a>) could use the currently selected rung's inbound
+traffic to estimate whether the path's capacity warrants stepping up a rung,
+stepping down a rung, or staying put at any given point in time. Switching up
+when possible maximises quality, switching down when required right-sizes the
+load on the client's network path to minimize packet losses.<a href="#section-8.3-2" class="pilcrow">¶</a></p>
+<p id="section-8.3-3">Details around the NDTC pacing of content on each rung, the specific use of
+FDACE samples and loss signals for rung selection, techniques for aligning rung
+switches with content-specific boundaries (e.g. keyframes), and the potential to
+deliver rung-adaptive one-to-many video over IP multicast or multipoint
+services, are currently outside the scope of this document.<a href="#section-8.3-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+<div id="security">
+<section id="section-9">
+      <h2 id="name-security-considerations">
+<a href="#section-9" class="section-number selfRef">9. </a><a href="#name-security-considerations" class="section-name selfRef">Security Considerations</a>
+      </h2>
+<p id="section-9-1">An attacker who could insert, edit, or drop messages from the connection could
 cause NDTC to underutilize the path capacity or overshoot it, causing network
 congestion. The RTP flow and RTCP feedback should be protected from message
-injection and modification using SRTP.<a href="#section-8-1" class="pilcrow">¶</a></p>
-<p id="section-8-2">In a more sophisticated attack, an attacker could selectively delay video
+injection and modification using SRTP.<a href="#section-9-1" class="pilcrow">¶</a></p>
+<p id="section-9-2">In a more sophisticated attack, an attacker could selectively delay video
 packets in order to manipulate timings and make NDTC incorrectly estimate
 available path capacity. However, the combined congestion control should prevent
-NDTC from causing network congestion in that scenario.<a href="#section-8-2" class="pilcrow">¶</a></p>
-<p id="section-8-3">When using L4S, this draft inherits the security considerations discussed in
+NDTC from causing network congestion in that scenario.<a href="#section-9-2" class="pilcrow">¶</a></p>
+<p id="section-9-3">When using L4S, this draft inherits the security considerations discussed in
 <span>[<a href="#RFC9330" class="cite xref">RFC9330</a>]</span>. In particular, network operators might choose to restrict or police
 L4S flows. Additionally, <code>MIN_TARGET</code> should be set low enough to ensure NDTC
-flows are responsive enough not to cause a queue to build up.<a href="#section-8-3" class="pilcrow">¶</a></p>
+flows are responsive enough not to cause a queue to build up.<a href="#section-9-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="iana-considerations">
-<section id="section-9">
+<section id="section-10">
       <h2 id="name-iana-considerations">
-<a href="#section-9" class="section-number selfRef">9. </a><a href="#name-iana-considerations" class="section-name selfRef">IANA Considerations</a>
+<a href="#section-10" class="section-number selfRef">10. </a><a href="#name-iana-considerations" class="section-name selfRef">IANA Considerations</a>
       </h2>
-<p id="section-9-1">This document has no IANA actions.<a href="#section-9-1" class="pilcrow">¶</a></p>
+<p id="section-10-1">This document has no IANA actions.<a href="#section-10-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="sec-normative-references">
-<section id="section-10">
+<section id="section-11">
       <h2 id="name-normative-references">
-<a href="#section-10" class="section-number selfRef">10. </a><a href="#name-normative-references" class="section-name selfRef">Normative References</a>
+<a href="#section-11" class="section-number selfRef">11. </a><a href="#name-normative-references" class="section-name selfRef">Normative References</a>
       </h2>
 <dl class="references">
 <dt id="abs-send-time">[abs-send-time]</dt>
@@ -2299,6 +2384,10 @@ flows are responsive enough not to cause a queue to build up.<a href="#section-8
 <dt id="draft-holmer-rmcat-transport-wide-cc-extensions">[draft-holmer-rmcat-transport-wide-cc-extensions]</dt>
       <dd>
 <span class="refAuthor">Holmer, S.</span>, <span class="refAuthor">Flodman, M.</span>, and <span class="refAuthor">E. Sprang</span>, <span class="refTitle">"RTP Extensions for Transport-wide Congestion Control"</span>, <time datetime="2015-10-19" class="refDate">19 October 2015</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-holmer-rmcat-transport-wide-cc-extensions-01">https://datatracker.ietf.org/doc/html/draft-holmer-rmcat-transport-wide-cc-extensions-01</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="draft-ietf-moq-transport">[draft-ietf-moq-transport]</dt>
+      <dd>
+<span class="refAuthor">Nandakumar, S.</span>, <span class="refAuthor">Vasiliev, V.</span>, <span class="refAuthor">Swett, I.</span>, and <span class="refAuthor">A. Frindell</span>, <span class="refTitle">"Media over QUIC Transport"</span>, <span>n.d.</span>, <span>&lt;<a href="https://datatracker.ietf.org/doc/draft-ietf-moq-transport">https://datatracker.ietf.org/doc/draft-ietf-moq-transport</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="NDTC-LCN">[NDTC-LCN]</dt>
       <dd>
@@ -2327,6 +2416,14 @@ flows are responsive enough not to cause a queue to build up.<a href="#section-8
 <dt id="RFC8888">[RFC8888]</dt>
       <dd>
 <span class="refAuthor">Sarker, Z.</span>, <span class="refAuthor">Perkins, C.</span>, <span class="refAuthor">Singh, V.</span>, and <span class="refAuthor">M. Ramalho</span>, <span class="refTitle">"RTP Control Protocol (RTCP) Feedback for Congestion Control"</span>, <span class="seriesInfo">RFC 8888</span>, <span class="seriesInfo">DOI 10.17487/RFC8888</span>, <time datetime="2021-01" class="refDate">January 2021</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8888">https://www.rfc-editor.org/rfc/rfc8888</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC9000">[RFC9000]</dt>
+      <dd>
+<span class="refAuthor">Iyengar, J., Ed.</span> and <span class="refAuthor">M. Thomson, Ed.</span>, <span class="refTitle">"QUIC: A UDP-Based Multiplexed and Secure Transport"</span>, <span class="seriesInfo">RFC 9000</span>, <span class="seriesInfo">DOI 10.17487/RFC9000</span>, <time datetime="2021-05" class="refDate">May 2021</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9000">https://www.rfc-editor.org/rfc/rfc9000</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC9221">[RFC9221]</dt>
+      <dd>
+<span class="refAuthor">Pauly, T.</span>, <span class="refAuthor">Kinnear, E.</span>, and <span class="refAuthor">D. Schinazi</span>, <span class="refTitle">"An Unreliable Datagram Extension to QUIC"</span>, <span class="seriesInfo">RFC 9221</span>, <span class="seriesInfo">DOI 10.17487/RFC9221</span>, <time datetime="2022-03" class="refDate">March 2022</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9221">https://www.rfc-editor.org/rfc/rfc9221</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC9330">[RFC9330]</dt>
       <dd>

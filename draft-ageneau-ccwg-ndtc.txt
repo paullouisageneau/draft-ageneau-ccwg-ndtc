@@ -5,10 +5,10 @@
 Congestion Control Working Group                              P. Ageneau
 Internet-Draft                                                   Netflix
 Intended status: Informational                               G. Armitage
-Expires: 1 May 2027                                          Independent
+Expires: 26 June 2027                                        Independent
                                                                S. Danahy
                                                                  Netflix
-                                                         28 October 2026
+                                                        23 December 2026
 
 
                      Network Delivery Time Control
@@ -57,7 +57,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 1 May 2027.
+   This Internet-Draft will expire on 26 June 2027.
 
 Copyright Notice
 
@@ -95,9 +95,13 @@ Table of Contents
      5.3.  Loss Detection
    6.  Fairness Considerations
    7.  Active Queue Management Considerations
-   8.  Security Considerations
-   9.  IANA Considerations
-   10. Normative References
+   8.  Applications beyond cloud gaming
+     8.1.  Smaller NDTC Frames
+     8.2.  Not limited to RTP packet transport
+     8.3.  Bitrate ladder rung selection
+   9.  Security Considerations
+   10. IANA Considerations
+   11. Normative References
    Appendix A.  Dual-variable EWMA Process Implementation
    Appendix B.  Estimate Implementation
    Appendix C.  AIMD Logic Implementation
@@ -863,7 +867,74 @@ Table of Contents
    flows.  An essential aspect is that NDTC can seamlessly transition
    between L4S and standard bottlenecks as the network path evolves.
 
-8.  Security Considerations
+8.  Applications beyond cloud gaming
+
+   NDTC is not intrinsically bound to RTP-oriented cloud-gaming.
+
+8.1.  Smaller NDTC Frames
+
+   NDTC frames need not be strictly delineated by RTP packets having the
+   marker bit being set (Section 4.1).  Recall that an NDTC frame is
+   simply a sequence of packets sent in a paced burst, where the first
+   and last packets making up the NDTC frame are known at the sender and
+   reliably inferred by the receiver.  To run FDACE (Section 4.3) it is
+   sufficient that SEND and RECV times (Section 4.2.3) for each NDTC
+   frame can be calculated and paired at sender (Section 4.2.1) or
+   receiver (Section 4.2.2) as needed.
+
+   With suitable in-band markers, larger video frames or chunks may be
+   sliced into multiple NDTC frames.  This can be useful for increasing
+   the rate at which FDACE samples path capacity and/or reducing the
+   number of packets in each paced packet burst.
+
+   The definition of "suitable in-band markers" is currently outside the
+   scope of this document.
+
+8.2.  Not limited to RTP packet transport
+
+   Text referring to NDTC pacing out and receiving 'RTP packets' should
+   be considered illustrative rather than prescriptive.  NDTC assumes
+   each paced send is an atomic operation resulting in a single IP
+   packet on the path from sender to receiver.
+
+   For example, consider a packetised video application running over
+   QUIC [RFC9000].  We might define an NDTC Frame as two or more
+   successive QUIC DATAGRAMS [RFC9221], with SEND and RECV calculated
+   and inferred from DATAGRAM emission and reception times.
+   (Conversely, QUIC streams would not be an appropriate NDTC transport
+   as there is no 1:1 relationship between sending a 'packet' of video
+   over a QUIC stream and the resulting IP packets on the wire.)
+
+   The application of NDTC to emerging datagram-oriented transports is
+   currently outside the scope of this document.
+
+8.3.  Bitrate ladder rung selection
+
+   Deriving TARGET from Available Capacity (Section 4.4) is not the only
+   potential application of NDTC.  Consider a video service encoding the
+   same content at multiple ascending bitrates (e.g. rungs of a bitrate
+   ladder), and mapping each rung's content to a different network layer
+   connection or channel (e.g. using Media Over QUIC Transport
+   [draft-ietf-moq-transport] in datagram delivery mode).  The client
+   joins whatever channel corresponds to the rung that maximises use of
+   that client's available path capacity.
+
+   By judicious application of NDTC's pacing rules to each rung at the
+   sender, a client-side NDTC agent (Section 4.2.2) could use the
+   currently selected rung's inbound traffic to estimate whether the
+   path's capacity warrants stepping up a rung, stepping down a rung, or
+   staying put at any given point in time.  Switching up when possible
+   maximises quality, switching down when required right-sizes the load
+   on the client's network path to minimize packet losses.
+
+   Details around the NDTC pacing of content on each rung, the specific
+   use of FDACE samples and loss signals for rung selection, techniques
+   for aligning rung switches with content-specific boundaries (e.g.
+   keyframes), and the potential to deliver rung-adaptive one-to-many
+   video over IP multicast or multipoint services, are currently outside
+   the scope of this document.
+
+9.  Security Considerations
 
    An attacker who could insert, edit, or drop messages from the
    connection could cause NDTC to underutilize the path capacity or
@@ -883,11 +954,11 @@ Table of Contents
    should be set low enough to ensure NDTC flows are responsive enough
    not to cause a queue to build up.
 
-9.  IANA Considerations
+10.  IANA Considerations
 
    This document has no IANA actions.
 
-10.  Normative References
+11.  Normative References
 
    [abs-send-time]
               "RTP Header Extension for Absolute Sender Time", n.d.,
@@ -914,6 +985,12 @@ Table of Contents
               for Transport-wide Congestion Control", 19 October 2015,
               <https://datatracker.ietf.org/doc/html/draft-holmer-rmcat-
               transport-wide-cc-extensions-01>.
+
+   [draft-ietf-moq-transport]
+              Nandakumar, S., Vasiliev, V., Swett, I., and A. Frindell,
+              "Media over QUIC Transport", n.d.,
+              <https://datatracker.ietf.org/doc/draft-ietf-moq-
+              transport>.
 
    [NDTC-LCN] Ageneau, P.-L. and G. Armitage, "Network Delivery Time
               Control: a Novel Approach to Rate Adaptation for Low-
@@ -950,6 +1027,16 @@ Table of Contents
               Control Protocol (RTCP) Feedback for Congestion Control",
               RFC 8888, DOI 10.17487/RFC8888, January 2021,
               <https://www.rfc-editor.org/rfc/rfc8888>.
+
+   [RFC9000]  Iyengar, J., Ed. and M. Thomson, Ed., "QUIC: A UDP-Based
+              Multiplexed and Secure Transport", RFC 9000,
+              DOI 10.17487/RFC9000, May 2021,
+              <https://www.rfc-editor.org/rfc/rfc9000>.
+
+   [RFC9221]  Pauly, T., Kinnear, E., and D. Schinazi, "An Unreliable
+              Datagram Extension to QUIC", RFC 9221,
+              DOI 10.17487/RFC9221, March 2022,
+              <https://www.rfc-editor.org/rfc/rfc9221>.
 
    [RFC9330]  Briscoe, B., Ed., De Schepper, K., Bagnulo, M., and G.
               White, "Low Latency, Low Loss, and Scalable Throughput
